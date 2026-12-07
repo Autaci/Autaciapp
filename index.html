@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f6f6f4">
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}
 img{max-width:100%}
 [hidden]{display:none!important}
-#login{position:fixed;inset:0;z-index:100;background:#ffffff;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#login{position:fixed;inset:0;z-index:100;background:#f6f6f4;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 #login .box{max-width:360px;width:100%;display:flex;flex-direction:column;gap:14px;text-align:center}
-#login h1{font:800 34px/1.1 system-ui;margin:0}
-#login p{margin:0;color:#5b5560}
-#login button{font:700 16px system-ui;padding:14px 18px;border-radius:12px;border:0;background:#a970b9;color:#000000;cursor:pointer}
+#login h1{font:700 40px/1.05 "Geist",system-ui;letter-spacing:-.045em;margin:0;color:#111}
+#login p{margin:0;color:#6b6b6b}
+#login button{font:600 16px "Geist",system-ui;padding:14px 18px;border-radius:8px;border:0;background:#111;color:#ffffff;cursor:pointer}
 #login .err{color:#c62828;font-size:14px}
-#logout{display:block;margin:24px auto 40px;background:none;border:0;color:#5b5560;text-decoration:underline;cursor:pointer;font:14px system-ui}
+#logout{display:block;margin:24px auto 40px;background:none;border:0;color:#6b6b6b;text-decoration:underline;cursor:pointer;font:14px "Geist",system-ui}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -87,7 +87,7 @@ window.__standalone = true;
 </div>
 <title>Úkoly Autaci</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Righteous&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap">
 <style>
 /* Layout: one column; a team strip, the "who are you" picker, then task cards sorted by deadline, each with one row per assignee */
 :root{
@@ -424,6 +424,132 @@ select{font:600 14px var(--body);border:1px solid var(--line);border-radius:10px
 .panel{border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
 .panel h3{font:700 18px/1.2 var(--display);margin:0}
 .panel p{margin:0;color:var(--muted);max-width:65ch}
+
+/* ===== Design „Studio“ (prosinec 2026): čistý, světlý, černobílý; barva jen tam, kde něco hoří ===== */
+:root{
+  --bg:#f6f6f4; --surface:#ffffff; --sunk:#f0efec; --ink:#111111; --muted:#6b6b6b; --line:#e6e4df;
+  --brand:#111111; --accent:#2f5bff; --accent-ink:#ffffff; --accent-soft:#eaf0ff;
+  --ok:#1f9d55; --ok-soft:#e5f5ec; --green:#1f9d55; --warn:#b26a00; --warn-soft:#fff1db; --bad:#d92d3a; --bad-soft:#fde8ea;
+  --me:#2f5bff;
+  --display:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif; --body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+}
+body{background:var(--bg);font:15px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{gap:20px}
+h1{font-weight:700;letter-spacing:-.045em}
+.eyebrow{color:var(--muted);letter-spacing:.01em;text-transform:none;font:500 13px var(--body)}
+.eyebrow::before{background:var(--accent);border-radius:50%}
+h2,.m-sec h4,details.archive summary{font:600 13px/1.2 var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}
+.new h2{color:var(--ink);font-size:15px}
+
+/* Záložky: podtržené, na mobilu se posouvají do strany */
+.tabs{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:20px;align-self:stretch;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:10px 0;border-radius:0;font-weight:500;margin-bottom:-1px;border-bottom:2px solid transparent;color:var(--muted)}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current="page"]{background:none;box-shadow:none;border-bottom-color:var(--ink);color:var(--ink);font-weight:600}
+.tab-badge{background:var(--accent);font-family:var(--body)}
+
+/* Karty */
+.stat,.task,.lvl,.member,.panel,.empty,.notice,.admin-row,.inbox-item,.rs{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.stat b{font-weight:600;letter-spacing:-.02em}
+.stat .bar i,.xpbar i,#rankBox .xpbar i{background:var(--ink)}
+.xpbar{border:0;height:8px}
+.task h3{font-weight:600;letter-spacing:-.01em}
+#active .task{border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+#active .task.mine{border-color:var(--line);box-shadow:inset 3px 0 0 var(--me),0 1px 2px rgba(0,0,0,.04)}
+#active .task.late{border-color:var(--line);box-shadow:inset 3px 0 0 var(--bad),0 1px 2px rgba(0,0,0,.04)}
+#active .task.sent,#done .task{border-color:var(--line);box-shadow:inset 3px 0 0 var(--ok),0 1px 2px rgba(0,0,0,.04)}
+.task-top{flex-wrap:wrap}.task h3{flex:1 1 200px}
+.task-head{flex-direction:row;flex-wrap:wrap;align-items:center}.task-head>.task-top,.task-head>.detail{flex:1 1 100%}.task-head .kind{align-self:center}
+
+/* Štítky */
+.flag{font:600 12px/1 var(--body);letter-spacing:0;text-transform:none;border-radius:99px;padding:6px 10px}
+.flag.me{background:var(--accent-soft);color:var(--me)}
+.flag.late{background:var(--bad-soft);color:var(--bad)}
+.flag.new{background:var(--sunk);color:var(--ink);border:0;display:inline-flex;gap:0}
+#active .task.mine .flag.me,#active .task.late .flag.late{animation:none}
+.kind,.due,.cap,.r-tag,.rg-due,.j-date,.r-date,.rl-pts,.m-xp,.xp-meta,.rank-league,.ib-body small,.road .r-month span,.road-goal small,.tab-badge,.folders button span{font-family:var(--body);text-transform:none;letter-spacing:0}
+.kind{background:var(--sunk);color:var(--muted);font-weight:500}
+.cap{background:var(--sunk);color:var(--muted);font-weight:600}
+.due{font-weight:500}
+.pill{font-weight:500}
+
+/* Ovládání */
+.folders button{background:transparent;border-color:var(--line);font-weight:600}
+.folders button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button{border-radius:8px;font-weight:500}
+button:hover{border-color:#cfccc5}
+button.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+button.primary:hover{background:#333;border-color:#333}
+button.okb{background:var(--ok);border-color:var(--ok);color:#fff}
+.att-add{background:var(--surface);border:1px dashed #cfccc5;color:var(--ink);font-weight:500}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+textarea,input[type=text],input[type=date],select{background:var(--surface);border-color:var(--line);border-radius:8px}
+textarea:focus,input[type=text]:focus,input[type=date]:focus,select:focus{border-color:var(--ink);outline:none}
+input[type=checkbox]{border-color:#cfccc5;border-radius:5px;background:var(--surface)}
+input[type=checkbox]:checked{background:var(--ink);border-color:var(--ink)}
+.new{background:var(--surface);border:1px solid var(--line)!important;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tick.ok{background:var(--ok)!important;border-color:var(--ok)!important}
+.tick.sent{border-color:var(--accent);color:var(--accent)}
+a{color:var(--accent)}
+.sub-text a,.ib-text a,.att-dl,.m-list a,.ib-link{color:var(--accent)}
+.toast{background:var(--ink);color:#fff;border-radius:8px}
+
+/* Cesta: rank */
+.lvl-badge{background:var(--ink)!important;width:76px;height:86px}
+.lvl-badge::before{background:var(--surface)}
+.lvl-badge b{color:var(--ink)!important;font-weight:700}
+.lvl-badge small{color:var(--muted)!important;letter-spacing:.02em;text-transform:none;font-family:var(--body)}
+#rankBox{border-color:var(--line)}
+.rank-league{color:var(--muted);font-weight:600}
+.lvl-info h2{font-weight:700;letter-spacing:-.02em}
+.people-xp span{background:var(--sunk)}
+.people-xp b,.rl-pts,.m-xp{color:var(--ok)}
+.badge.got{border-color:var(--ok)}
+.roles-help summary{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+
+/* Cesta: cíle a časová osa */
+.rs b{font-weight:600;letter-spacing:-.02em}
+.road-goal{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:inset 3px 0 0 var(--ink)}
+.road-goal.sel{box-shadow:inset 3px 0 0 var(--ink),0 0 0 3px rgba(17,17,17,.08)}
+.road-goal b{font-weight:600;letter-spacing:-.01em}
+.rg-due{background:var(--sunk);border:0;font-weight:500}
+.rg-due.soon{background:var(--warn-soft);color:var(--warn)}
+.rg-due.late{background:var(--bad-soft);color:var(--bad)}
+.road::before{width:2px;left:14px;background:var(--line)}
+.road .r-dot{border-width:2px;font-size:12px}
+.road .r-item.k-task .r-dot{background:var(--ok);border-color:var(--ok)}
+.road .r-item.k-goal .r-dot{background:var(--ink);border-color:var(--ink)}
+.road .r-item.k-event .r-dot{border-color:var(--ink)}
+.road .r-now .r-dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
+.road .r-month span{background:var(--surface);font-weight:600}
+.r-tag{background:var(--sunk)}
+.r-text{font-weight:500}
+.r-item.k-goal .r-text{font-weight:700}
+.quest .q-dot{font-weight:600}
+.quest.done .q-dot{background:var(--ok)}
+.quest.ready .q-dot{background:var(--accent-soft);color:var(--accent)}
+
+/* Tým, Schránka, Role */
+.member.idle{border-color:var(--line);box-shadow:inset 3px 0 0 var(--bad)}
+.m-name h3{font-weight:700;letter-spacing:-.02em}
+.m-stats b{font-weight:600}
+.inbox-item.unread{border:1px solid var(--line);background:var(--surface);box-shadow:inset 3px 0 0 var(--accent)}
+.inbox-item.unread .ib-dot{background:var(--accent)}
+.admin-name b{font-weight:600}
+.join-code b{background:var(--sunk);font-family:var(--mono)}
+.notice.req{border-color:var(--line);box-shadow:inset 3px 0 0 var(--accent)}
+.att{border-color:var(--line);border-radius:8px}
+
+@media (max-width:520px){
+  .summary{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+  .stat{padding:10px}
+  .stat b{font-size:18px}
+  .road-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .rs{padding:10px}.rs b{font-size:20px}.rs span{font-size:12px;hyphens:auto;-webkit-hyphens:auto}
+  .lvl{grid-template-columns:minmax(0,1fr);padding:16px}
+  .lvl-badge{width:64px;height:72px}.lvl-badge b{font-size:28px}
+}
 </style>
 
 <div class="wrap">
