@@ -739,6 +739,39 @@ button.primary::after{content:"";position:absolute;inset:0;background:linear-gra
   .road::before{transform-origin:top}
   .view.enter #rankBox .lvl-badge{animation:rankup 1s cubic-bezier(.2,1.6,.4,1) both}
 }
+/* ===== Libertas: jemné doladění ===== */
+.tprog{display:flex;align-items:center;gap:10px;margin:-4px 0 12px;padding:0 18px}
+.tp-bar{flex:1;height:4px;border-radius:4px;background:var(--sunk);overflow:hidden}
+.tp-bar i{display:block;height:100%;border-radius:inherit;background:var(--ok);transition:width .6s var(--ease,ease)}
+.tp-t{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.skel{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px;margin-bottom:12px;display:grid;gap:10px}
+.skel i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--sunk) 25%,color-mix(in srgb,var(--sunk) 40%,#fff) 50%,var(--sunk) 75%);background-size:300% 100%}
+.skel i:first-child{width:45%;height:18px}.skel i:nth-child(2){width:80%}.skel i:nth-child(3){width:30%}
+@media (hover:hover){.task .task-del:not(.confirm){opacity:0;transition:opacity .2s}.task:hover .task-del,.task:focus-within .task-del{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .skel i{animation:shimmer 1.4s linear infinite}
+  .tick.pop{animation:tickPop .55s cubic-bezier(.3,1.6,.5,1)}
+}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes tickPop{0%{transform:scale(.6);box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent)}60%{transform:scale(1.15)}100%{transform:scale(1);box-shadow:0 0 0 10px transparent}}
+/* ===== Libertas: jemné barvy na bílém ===== */
+.task{background:var(--surface)}
+.task.mine{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 6%,#fff),#fff 140px)}
+.task.late{background:linear-gradient(180deg,color-mix(in srgb,var(--bad) 5%,#fff),#fff 140px)}
+.task.sent{background:linear-gradient(180deg,color-mix(in srgb,var(--ok) 6%,#fff),#fff 140px)}
+#done .task{background:color-mix(in srgb,var(--ok) 3%,#fff)}
+.task .kind{background:hsl(262 70% 96%);color:hsl(262 40% 42%)}
+.task .kind.tick-only{background:hsl(170 50% 94%);color:hsl(170 45% 28%)}
+.task .kind.w-rychla{background:hsl(145 50% 94%);color:hsl(145 45% 28%)}
+.task .kind.w-standard{background:hsl(220 80% 96%);color:hsl(220 55% 40%)}
+.task .kind.w-narocny{background:hsl(32 90% 94%);color:hsl(28 70% 34%)}
+.task .kind.w-boss{background:hsl(340 80% 95%);color:hsl(340 55% 40%)}
+#summary .stat{background:linear-gradient(160deg,hsl(var(--h) 85% 96%),#fff 75%);border-color:hsl(var(--h) 45% 90%)}
+#summary .stat .bar{background:hsl(var(--h) 40% 92%)}
+#summary .stat .bar i{background:hsl(var(--h) 60% 52%)}
+details.new{background:linear-gradient(90deg,hsl(220 80% 97%),#fff 60%)}
+.member{background:linear-gradient(180deg,transparent 64px,hsl(var(--h) 70% 98%) 64px,#fff 70%)}
+.member .m-stats>div{background:hsl(var(--h) 60% 96%)}
 </style>
 
 <div class="wrap">
@@ -951,7 +984,7 @@ function renderSummary(){
     const mine = tasks.filter(t => assigneesOf(t).includes(uid));
     const ok = mine.filter(t => personState(t, uid) === "ok").length;
     const pct = mine.length ? Math.round(ok/mine.length*100) : 0;
-    box.append(el("div", {class:"stat"},
+    box.append(el("div", {class:"stat", style:"--h:" + hueOf(uid)},
       el("small", null, nameNode(uid)),
       el("b", null, countUp(el("span"), ok, "sum-" + uid), " / " + mine.length),
       el("div", {class:"bar"}, growTo(el("i", {style:"width:"+((state._pct||{})[uid]||0)+"%"}), "width", pct+"%")),
@@ -1017,8 +1050,11 @@ function personBlock(t, uid){
   const isMe = uid === state.uid && state.db && !state.readOnly && !isHost(uid);
   if (t.needsSubmission === false) {
     const doneNow = st === "ok";
+    const tk = (state._tk ||= {}), tkk = t.id + "|" + uid, prev = tk[tkk];
+    if (!prev || prev.v !== doneNow) tk[tkk] = {v: doneNow, at: prev && doneNow ? Date.now() : 0};
+    const popAge = Date.now() - tk[tkk].at, popNow = doneNow && popAge < 600;
     const row = el("div", {class:"person-row"},
-      el("div", {class:"name"}, el("span", {class:"tick "+(doneNow?"ok":""), "aria-hidden":"true", text: doneNow?"✓":""}), nameNode(uid)),
+      el("div", {class:"name"}, el("span", {class:"tick "+(doneNow?"ok":"")+(popNow?" pop":""), style: popNow ? "animation-delay:-" + popAge + "ms" : null, "aria-hidden":"true", text: doneNow?"✓":""}), nameNode(uid)),
       el("span", {class:"pill "+(doneNow?"ok":""), text: doneNow ? "Hotovo" : "Čeká"})
     );
     if (isMe) {
@@ -1109,10 +1145,17 @@ function taskCard(t){
     el("div", {class:"task-head"},
       el("div", {class:"task-top"}, el("h3", {text:t.title||"Bez názvu"}), el("span", {class:"due "+due.cls, text:due.text})),
       el("span", {class:"kind"+(t.needsSubmission===false?" tick-only":""), text: t.needsSubmission===false ? "Stačí odškrtnout" : "Povinné odevzdání"}),
-      state.owner ? el("span", {class:"kind tick-only", text: WEIGHTS[taskWeight(t)].name + " · " + WEIGHTS[taskWeight(t)].pts + " b"}) : null,
+      state.owner ? el("span", {class:"kind tick-only w-" + taskWeight(t), text: WEIGHTS[taskWeight(t)].name + " · " + WEIGHTS[taskWeight(t)].pts + " b"}) : null,
       t.private ? el("span", {class:"kind tick-only", text:"🔒 Vidí jen " + ((state.members[t.createdBy] && state.members[t.createdBy].name) || "já")}) : mgr() && Array.isArray(t.visibleTo) ? el("span", {class:"kind tick-only", text:"Vidí jen: " + t.visibleTo.map(nameOf).join(", ")}) : null,
       t.detail ? el("p", {class:"detail", text:t.detail}) : null
     ),
+    (() => {
+      if (people.length < 2 || done) return null;
+      const ok = people.filter(u => personState(t, u) === "ok").length, pct = Math.round(ok / people.length * 100);
+      return el("div", {class:"tprog", title: ok + " z " + people.length + " hotovo"},
+        el("span", {class:"tp-bar"}, el("i", {style:"width:" + pct + "%"})),
+        el("span", {class:"tp-t", text: ok + "/" + people.length}));
+    })(),
     el("div", {class:"people"}, people.length ? people.map(uid => personBlock(t, uid)) : el("div", {class:"person"}, el("span", {class:"pill", text:"Zatím se nikdo nepřipojil"}))),
     mgr() && state.db ? (state.delTask === t.id
       ? el("div", {class:"task-del confirm"}, el("span", {text: done ? "Smazat úkol? Body za něj zmizí z ranku." : "Opravdu smazat úkol?"}),
@@ -1166,6 +1209,7 @@ function render(){
   const sorted = [...visibleTasks()].filter(t => !mineOnly || assigneesOf(t).includes(state.uid)).sort((a,b) => (a.due||"9999").localeCompare(b.due||"9999") || (a.createdAt||0)-(b.createdAt||0));
   const active = sorted.filter(t => !taskDone(t)), done = sorted.filter(taskDone).reverse();
   const act = $("active"); act.replaceChildren();
+  if (!ready && state.db) for (let i = 0; i < 3; i++) act.append(el("div", {class:"skel", "aria-hidden":"true"}, el("i"), el("i"), el("i")));
   if (ready && !active.length) {
     act.append(el("div", {class:"empty"}, el("b", {text: state.tasks.length ? "Všechno je hotové" : "Zatím žádné úkoly"}),
       mgr() ? "Zadej nový úkol formulářem nahoře. Ostatní ho tu uvidí." : "Až bude zadaný nový úkol, objeví se tady i s termínem."));
