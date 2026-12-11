@@ -87,6 +87,9 @@ window.__standalone = true;
 </div>
 <title>Úkoly Libertas</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap">
 <style>
 /* Layout: one column; a team strip, the "who are you" picker, then task cards sorted by deadline, each with one row per assignee */
@@ -772,6 +775,21 @@ button.primary::after{content:"";position:absolute;inset:0;background:linear-gra
 details.new{background:linear-gradient(90deg,hsl(220 80% 97%),#fff 60%)}
 .member{background:linear-gradient(180deg,transparent 64px,hsl(var(--h) 70% 98%) 64px,#fff 70%)}
 .member .m-stats>div{background:hsl(var(--h) 60% 96%)}
+/* ===== Plynulost: méně práce pro prohlížeč ===== */
+.tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--bg) 96%,transparent)}
+.hero::after,#login::before,#login::after{will-change:transform}
+@media (prefers-reduced-motion:no-preference){
+  header .brand h1::before,#login h1::before{animation:spin 2.4s cubic-bezier(.3,.8,.3,1) 1}
+  @media (hover:hover){header .brand:hover h1::before{animation:spin 1.2s cubic-bezier(.3,.8,.3,1) 1}}
+  #rankBox .xpbar i::after{animation-iteration-count:3}
+  #rankBox .lvl-badge::after{animation-iteration-count:2}
+  .badge.got::after{animation-iteration-count:2}
+  .ring .ring-fg.full{animation-iteration-count:3}
+  .hero::after{animation-iteration-count:2}
+  .road .r-now .r-dot::after{animation-iteration-count:4}
+}
+@media (max-width:700px){.hero::before,#rankBox::before{display:none}}
+.hero .ring{animation:none!important;opacity:1;transform:none}
 </style>
 
 <div class="wrap">
@@ -1356,9 +1374,13 @@ function floatPts(r, pts){
   document.body.append(f); setTimeout(() => f.remove(), 1400);
 }
 // světlo, které jde za myší v tmavém panelu
+let _mv = null;
 document.addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse") return;
   const h = e.target.closest && e.target.closest(".hero,#rankBox"); if (!h) return;
-  const r = h.getBoundingClientRect(); h.style.setProperty("--mx", (e.clientX - r.left) + "px"); h.style.setProperty("--my", (e.clientY - r.top) + "px");
+  const first = !_mv; _mv = {h, x:e.clientX, y:e.clientY};
+  if (first) requestAnimationFrame(() => { const {h, x, y} = _mv; _mv = null;
+    const r = h.getBoundingClientRect(); h.style.setProperty("--mx", (x - r.left) + "px"); h.style.setProperty("--my", (y - r.top) + "px"); });
 }, {passive:true});
 
 function handleWriteError(e){
