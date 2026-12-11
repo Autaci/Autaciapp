@@ -79,13 +79,13 @@ window.__standalone = true;
 <body>
 <div id="login" hidden>
   <div class="box">
-    <h1>Autaci</h1>
+    <h1>Libertas</h1>
     <p>Týmová appka. Přihlas se svým Google účtem.</p>
     <button type="button" onclick="__signIn()">Přihlásit se přes Google</button>
     <p class="err" hidden></p>
   </div>
 </div>
-<title>Úkoly Autaci</title>
+<title>Úkoly Libertas</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap">
 <style>
@@ -550,12 +550,201 @@ a{color:var(--accent)}
   .lvl{grid-template-columns:minmax(0,1fr);padding:16px}
   .lvl-badge{width:64px;height:72px}.lvl-badge b{font-size:28px}
 }
+
+/* ===== Studio 2 (prosinec 2026): přehled týdne, mise, avatary, jemné animace ===== */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--shadow-lift:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.18)}
+/* hlavička + lepící záložky */
+header .brand h1{display:flex;align-items:center;gap:10px}
+header .brand h1::before{content:"";width:30px;height:30px;border-radius:9px;background:conic-gradient(from 210deg,#2f5bff,#7c5cff,#ff4d6d,#ffb020,#1f9d55,#2f5bff);box-shadow:inset 0 0 0 6px var(--ink);flex:none}
+.tabs{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(12px);backdrop-filter:saturate(1.6) blur(12px);margin-inline:-4px;padding-inline:4px}
+.tabs a{position:relative}
+/* avatary */
+.av{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;flex:none;font:600 12px/1 var(--body);color:#fff;background:linear-gradient(135deg,hsl(var(--h) 80% 60%),hsl(calc(var(--h) + 30) 75% 45%));box-shadow:0 0 0 2px var(--surface)}
+.stat small:first-child,.m-name h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.m-name h3 .av{width:36px;height:36px;font-size:16px}
+.name .av{width:26px;height:26px}
+/* přehled nahoře */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 22px;align-items:center;padding:22px;border-radius:18px;background:radial-gradient(120% 140% at 100% 0%,#24305e 0%,#111 55%);color:#fff;box-shadow:0 18px 40px -24px rgba(17,17,40,.7);overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;inset:auto -40px -60px auto;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.35),transparent 70%);pointer-events:none}
+.hero-main{display:flex;flex-direction:column;gap:6px;min-width:0}
+.hero-hi{margin:0;font-size:13px;color:rgba(255,255,255,.62);text-transform:none}
+.hero-hi::first-letter{text-transform:uppercase}
+.hero h2.hero-line{margin:0;font:700 clamp(22px,4.2vw,30px)/1.12 var(--display);letter-spacing:-.035em;color:#fff;text-wrap:balance;text-transform:none}
+.hero-next{margin:2px 0 0;font-size:14px;color:rgba(255,255,255,.72)}
+.hero-next b{color:#fff;font-weight:600}
+.ring{position:relative;width:104px;height:104px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}
+.ring .ring-bg{stroke:rgba(255,255,255,.12)}
+.ring .ring-fg{stroke:#5b8cff;stroke-linecap:round;transition:stroke-dashoffset 1.1s var(--ease),stroke .3s}
+.ring .ring-fg.full{stroke:#3ddc84}
+.ring-t{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring-t b{font:700 24px/1 var(--display);letter-spacing:-.03em}
+.ring-t small{font-size:11px;color:rgba(255,255,255,.6);margin-top:3px}
+.hero-goal{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;transition:background .2s,border-color .2s;position:relative;z-index:1}
+.hero-goal:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.2)}
+.hero-goal:focus-visible{outline:2px solid #8ab4ff;outline-offset:2px}
+.hero-why{font-size:12.5px;color:rgba(255,255,255,.62)}
+.goal-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.goal-t{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;min-width:0}
+.goal-ico{width:10px;height:10px;border-radius:50%;background:#ffb020;box-shadow:0 0 0 4px rgba(255,176,32,.2);flex:none}
+.goal-d{font-size:13px;color:rgba(255,255,255,.7);white-space:nowrap}
+.goal-d b{font:700 22px/1 var(--display);color:#fff;letter-spacing:-.03em}
+.goal-d.late b{color:#ff6b78}
+.goal-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.goal-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#ffb020,#3ddc84);transition:width 1.1s var(--ease)}
+.goal-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:rgba(255,255,255,.6)}
+.streak.on{color:#ffcf70}
+.streak.on::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffb020;margin-right:6px;vertical-align:1px;box-shadow:0 0 8px #ffb020}
+/* souhrn */
+.stat .bar i{transition:width .9s var(--ease)}
+.xpbar i,#rank-bar{transition:width 1.1s var(--ease)}
+/* sbalovací formulář nového úkolu */
+details.new{padding:0;gap:0}
+details.new>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 18px;font:600 15px var(--body);color:var(--ink);border-radius:12px;user-select:none}
+details.new>summary::-webkit-details-marker{display:none}
+details.new>summary:hover{background:var(--sunk)}
+details.new>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.new .plus{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--ink);color:#fff;font:500 18px/1 var(--body);transition:transform .25s var(--ease)}
+details.new[open] .plus{transform:rotate(45deg)}
+details.new[open]>summary{border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
+details.new>form{padding:16px 18px 18px}
+/* filtr Jen moje */
+.folders .f-mine{margin-left:auto;font-weight:500}
+.folders .f-mine::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor}
+.folders .f-mine[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.folders .f-mine[aria-pressed="true"]::before{background:currentColor}
+/* karty a ovládání */
+.task{transition:box-shadow .25s var(--ease),transform .25s var(--ease)}
+@media (hover:hover){#active .task:hover{transform:translateY(-2px)}#active .task:hover{box-shadow:var(--shadow-lift)}
+  #active .task.mine:hover{box-shadow:inset 3px 0 0 var(--me),var(--shadow-lift)}
+  #active .task.late:hover{box-shadow:inset 3px 0 0 var(--bad),var(--shadow-lift)}
+  #active .task.sent:hover{box-shadow:inset 3px 0 0 var(--ok),var(--shadow-lift)}}
+button{transition:background .15s,border-color .15s,color .15s,transform .12s}
+button:active:not(:disabled){transform:scale(.97)}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:100}
+@media (prefers-reduced-motion:no-preference){
+  .task.in{animation:cardIn .5s var(--ease) both;animation-delay:var(--d,0ms)}
+  @keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+  .view:not([hidden]){animation:viewIn .32s var(--ease) both}
+  @keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .hero{animation:viewIn .5s var(--ease) both}
+  .tab-badge{animation:pop .5s var(--ease) both}
+  @keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+  .toast:not([hidden]){animation:toastIn .3s var(--ease) both}
+  @keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+  #active .task.mine .flag.me::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px;animation:blink 1.8s ease-in-out infinite}
+  @keyframes blink{50%{opacity:.25}}
+}
+@media (max-width:520px){
+  .hero{grid-template-columns:minmax(0,1fr) auto;padding:18px;gap:14px}
+  .ring{width:84px;height:84px}.ring-t b{font-size:20px}
+  .folders .f-mine{margin-left:0}
+}
+
+/* ===== Studio 3: celá appka živější ===== */
+@property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
+/* logo: pomalu se točící duha */
+header .brand h1::before{background:conic-gradient(from var(--spin),#2f5bff,#7c5cff,#ff4d6d,#ffb020,#1f9d55,#2f5bff)}
+/* posuvná linka pod záložkami */
+.tabs a[aria-current="page"]{border-bottom-color:transparent}
+.tabs{position:sticky}
+.tab-ink{position:absolute;left:0;bottom:0;height:2px;width:0;border-radius:2px;background:var(--ink);pointer-events:none}
+.tab-ink.on{transition:transform .45s cubic-bezier(.3,1.4,.5,1),width .45s cubic-bezier(.3,1.4,.5,1)}
+/* tmavé panely: přehled a rank */
+.hero,#rankBox{--mx:80%;--my:0%}
+.hero>*,#rankBox>*{position:relative;z-index:1}
+.hero::before,#rankBox::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx) var(--my),rgba(124,140,255,.20),transparent 60%);pointer-events:none;transition:opacity .3s}
+#rankBox{position:relative;overflow:hidden;background:radial-gradient(130% 140% at 100% 0%,color-mix(in srgb,var(--tier,#7c5cff) 45%,#111) 0%,#111 60%)!important;color:#fff;border:0!important;border-radius:18px;box-shadow:0 18px 40px -24px rgba(17,17,40,.7)}
+#rankBox .lvl-info h2{color:#fff;font-size:24px}
+#rankBox .rank-league,#rankBox .xp-meta,#rankBox .rank-streak,#rankBox .roles-help summary{color:rgba(255,255,255,.65)}
+#rankBox .roles-help summary{text-decoration-color:rgba(255,255,255,.3)}
+#rankBox .roles-legend,#rankBox .roles-help p{color:rgba(255,255,255,.78)}
+#rankBox .rl-text{color:rgba(255,255,255,.85)}
+#rankBox .rl-pts{color:#3ddc84}
+#rankBox .pill.ok{background:rgba(61,220,132,.15);color:#3ddc84}
+#rankBox .xpbar{background:rgba(255,255,255,.12);height:10px;border-radius:99px;overflow:hidden;position:relative}
+#rankBox .xpbar i{background:linear-gradient(90deg,var(--tier2,#c99bd8),var(--tier,#a970b9),#fff);border-radius:inherit;box-shadow:0 0 14px var(--tier,#a970b9);position:relative;overflow:hidden}
+#rankBox .xpbar i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-100%)}
+#rankBox .lvl-badge{background:linear-gradient(150deg,var(--tier2,#c99bd8),var(--tier,#a970b9))!important;filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--tier,#a970b9) 60%,transparent))}
+#rankBox .lvl-badge::before{background:#15151c}
+#rankBox .lvl-badge b{color:#fff!important}
+#rankBox .lvl-badge small{color:var(--tier2,#c99bd8)!important}
+#rankBox .lvl-badge::after{content:"";position:absolute;inset:0;clip-path:var(--hex);background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);z-index:2}
+/* Cesta: časová osa */
+.road .r-now .r-dot{position:relative}
+.road-goal{transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+@media (hover:hover){.road-goal:hover{transform:translateY(-2px);box-shadow:inset 3px 0 0 var(--ink),var(--shadow-lift)}}
+.rs b{font-variant-numeric:tabular-nums}
+/* Tým: karta s barevnou hlavičkou */
+.member{position:relative;overflow:hidden;padding-top:0}
+.member::before{content:"";display:block;height:64px;margin:0 -18px 0;background:linear-gradient(120deg,hsl(var(--h,228) 85% 62%),hsl(calc(var(--h,228) + 50) 80% 58%));position:relative}
+.member .m-head{margin-top:-26px;position:relative;align-items:flex-end}
+.member .m-name h3 .av{width:56px;height:56px;font-size:24px;box-shadow:0 0 0 4px var(--surface),0 6px 16px -6px rgba(0,0,0,.35)}
+.m-stats>div{background:var(--sunk);border-radius:12px;padding:12px 14px}
+.m-stats b{font-size:24px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.badge.got{background:linear-gradient(135deg,#fff8e1,#ffe9b3);border-color:#f0c463!important;color:#7a5200;position:relative;overflow:hidden}
+.badge.got::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.9) 50%,transparent 70%);transform:translateX(-120%)}
+/* Schránka a Role */
+.inbox-item,.admin-row{transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+@media (hover:hover){.inbox-item:hover,.admin-row:hover{transform:translateX(3px)}}
+/* tlačítko: odlesk */
+button.primary{position:relative;overflow:hidden}
+button.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+/* +body */
+.float-pts{position:fixed;z-index:110;transform:translate(-50%,-50%);font:700 18px/1 var(--display);color:var(--ok);pointer-events:none;text-shadow:0 2px 10px rgba(31,157,85,.35);white-space:nowrap}
+.summary b{font-variant-numeric:tabular-nums}
+/* přihlášení */
+#login{overflow:hidden;background:#0d0d12!important}
+#login::before,#login::after{content:"";position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+#login::before{background:#2f5bff;left:-20vmax;top:-25vmax}
+#login::after{background:#ff4d6d;right:-25vmax;bottom:-30vmax;opacity:.4}
+#login .box{position:relative;z-index:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:22px;padding:34px 26px}
+#login h1{color:#fff!important;display:flex;align-items:center;justify-content:center;gap:12px}
+#login h1::before{content:"";width:34px;height:34px;border-radius:10px;background:conic-gradient(from var(--spin),#2f5bff,#7c5cff,#ff4d6d,#ffb020,#1f9d55,#2f5bff);box-shadow:inset 0 0 0 7px #16161d}
+#login p{color:rgba(255,255,255,.7)!important}
+#login button{background:#fff!important;color:#111!important;transition:transform .15s}
+#login button:active{transform:scale(.97)}
+
+@media (prefers-reduced-motion:no-preference){
+  header .brand h1::before,#login h1::before{animation:spin 8s linear infinite}
+  @keyframes spin{to{--spin:360deg}}
+  #login::before{animation:drift 14s ease-in-out infinite alternate}
+  #login::after{animation:drift 18s ease-in-out infinite alternate-reverse}
+  @keyframes drift{to{transform:translate(18vmax,12vmax) scale(1.15)}}
+  #login .box{animation:viewIn .7s var(--ease) both}
+  .hero::after{animation:float 9s ease-in-out infinite alternate}
+  @keyframes float{to{transform:translate(-120px,-40px) scale(1.25)}}
+  .ring .ring-fg.full{animation:glow 2.4s ease-in-out infinite}
+  @keyframes glow{50%{filter:drop-shadow(0 0 6px #3ddc84)}}
+  #rankBox .xpbar i::after{animation:sweep 3.2s ease-in-out 1s infinite}
+  #rankBox .lvl-badge::after{animation:sweep 4.5s ease-in-out 1.5s infinite}
+  .badge.got::after{animation:sweep 5s ease-in-out infinite}
+  .badge.got:nth-child(2)::after{animation-delay:.6s}.badge.got:nth-child(3)::after{animation-delay:1.2s}
+  @media (hover:hover){button.primary:hover::after{animation:sweep .8s ease-out}}
+  @keyframes sweep{0%{transform:translateX(-120%)}40%,100%{transform:translateX(120%)}}
+  .road .r-now .r-dot::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--accent);animation:ping 2s cubic-bezier(0,0,.2,1) infinite}
+  @keyframes ping{75%,100%{transform:scale(1.9);opacity:0}}
+  .float-pts{animation:floatUp 1.3s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes floatUp{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}15%{opacity:1;transform:translate(-50%,-80%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-260%) scale(1)}}
+  /* vstup obrazovky: věci naskakují postupně */
+  .view.enter .lvl,.view.enter .panel,.view.enter .member,.view.enter .inbox-item,.view.enter .admin-row,.view.enter .road-goal,.view.enter .rs,.view.enter .road li,.view.enter .stat{animation:cardIn .55s var(--ease) both}
+  .view.enter :is(.member,.inbox-item,.admin-row,.road-goal,.rs,.road li,.stat,.panel):nth-child(2){animation-delay:.06s}
+  .view.enter :is(.member,.inbox-item,.admin-row,.road-goal,.rs,.road li,.stat,.panel):nth-child(3){animation-delay:.12s}
+  .view.enter :is(.member,.inbox-item,.admin-row,.road-goal,.rs,.road li,.stat,.panel):nth-child(4){animation-delay:.18s}
+  .view.enter :is(.member,.inbox-item,.admin-row,.road-goal,.rs,.road li,.stat,.panel):nth-child(5){animation-delay:.24s}
+  .view.enter :is(.member,.inbox-item,.admin-row,.road-goal,.rs,.road li,.stat,.panel):nth-child(n+6){animation-delay:.3s}
+  .view.enter .road::before{animation:drawLine .9s var(--ease) both}
+  @keyframes drawLine{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .road::before{transform-origin:top}
+  .view.enter #rankBox .lvl-badge{animation:rankup 1s cubic-bezier(.2,1.6,.4,1) both}
+}
 </style>
 
 <div class="wrap">
   <header>
     <div class="brand">
-      <span class="eyebrow">Tým Autaci</span>
+      <span class="eyebrow">Tým Libertas</span>
       <h1>CIA</h1>
     </div>
     <div class="who" id="who"><span>Kdo jsi?</span></div>
@@ -567,12 +756,13 @@ a{color:var(--accent)}
     <a href="#tym" id="tab-tym">Tým</a>
     <a href="#schranka" id="tab-schranka" hidden>Schránka <span id="inbox-n" class="tab-badge" hidden>0</span></a>
     <a href="#sprava" id="tab-sprava" hidden>Role</a>
+    <span class="tab-ink" id="tab-ink" aria-hidden="true"></span>
   </nav>
 
   <div class="notice" id="status">Načítám úkoly…</div>
 
   <section class="new" id="join" hidden>
-    <h2>Připoj se k týmu Autaci</h2>
+    <h2>Připoj se k týmu Libertas</h2>
     <p class="acct-hint" id="acct-hint"></p>
     <form id="joinForm" class="form">
       <label class="lbl" for="join-name">Tvoje jméno
@@ -586,10 +776,11 @@ a{color:var(--accent)}
   </section>
 
   <div class="view" id="view-ukoly">
+  <section class="hero" id="hero" hidden></section>
   <section class="summary" id="summary" hidden></section>
 
-  <section class="new" id="newTask" hidden>
-    <h2>Nový úkol</h2>
+  <details class="new" id="newTask" hidden>
+    <summary><span class="plus" aria-hidden="true">+</span>Nový úkol</summary>
     <form id="newForm" class="form">
       <label class="lbl" for="nt-title">Co je potřeba udělat
         <input type="text" id="nt-title" maxlength="140" placeholder="Např. Najít 7 firem v okolí se slabým webem" required>
@@ -610,11 +801,12 @@ a{color:var(--accent)}
       <label class="toggle" for="nt-needs"><input type="checkbox" id="nt-needs"> Musí se něco odevzdat (jinak stačí odškrtnout)</label>
       <div class="btns"><button type="submit" class="primary" id="nt-submit">Zadat úkol</button></div>
     </form>
-  </section>
+  </details>
 
   <nav class="folders" aria-label="Složky úkolů">
     <button type="button" id="f-active" aria-pressed="true">Aktivní úkoly <span id="f-active-n">0</span></button>
     <button type="button" id="f-done" aria-pressed="false">Splněné úkoly <span id="f-done-n">0</span></button>
+    <button type="button" id="f-mine" class="f-mine" aria-pressed="false" hidden>Jen moje</button>
   </nav>
   <section class="list" id="active"></section>
 
@@ -646,7 +838,7 @@ a{color:var(--accent)}
       <canvas id="nebula" aria-hidden="true"></canvas>
       <canvas id="stars" aria-hidden="true"></canvas>
       <div class="tree" id="tree"></div>
-      <div class="mix-title"><span class="mix-tape">AWESOME MIX</span><span class="mix-name">Cesta Autaci</span></div>
+      <div class="mix-title"><span class="mix-tape">AWESOME MIX</span><span class="mix-name">Cesta Libertas</span></div>
       <div class="arrival" id="arrival" hidden></div>
       <div class="planet-card" id="planetCard" hidden></div>
       <div class="space-ctl"><button type="button" id="cam-in" aria-label="Přiblížit">+</button><button type="button" id="cam-out" aria-label="Oddálit">−</button><button type="button" id="cam-home">Na střed</button></div>
@@ -692,7 +884,7 @@ function dueLabel(iso){
 }
 
 function workers(){ return Object.keys(state.members).filter(uid => roleOf(uid) !== "host"); }
-function nameNode(uid){ const m = state.members[uid]; return [nameOf(uid), m && m.boss ? el("span", {class:"cap", text:"owner"}) : null]; }
+function nameNode(uid){ const m = state.members[uid]; return [av(uid), nameOf(uid), m && m.boss ? el("span", {class:"cap", text:"owner"}) : null]; }
 function canSee(t, uid){ return !Array.isArray(t.visibleTo) || t.visibleTo.includes(uid) || (state.members[uid] && state.members[uid].boss); }
 function visibleTasks(){ return state.tasks.filter(t => mgr() || canSee(t, state.uid)); }
 function assigneesOf(t){
@@ -761,10 +953,11 @@ function renderSummary(){
     const pct = mine.length ? Math.round(ok/mine.length*100) : 0;
     box.append(el("div", {class:"stat"},
       el("small", null, nameNode(uid)),
-      el("b", {text: ok + " / " + mine.length}),
-      el("div", {class:"bar"}, el("i", {style:"width:"+pct+"%"})),
+      el("b", null, countUp(el("span"), ok, "sum-" + uid), " / " + mine.length),
+      el("div", {class:"bar"}, growTo(el("i", {style:"width:"+((state._pct||{})[uid]||0)+"%"}), "width", pct+"%")),
       el("small", {text: mine.length ? "splněných úkolů" : "zatím bez úkolů"})
     ));
+    (state._pct || (state._pct = {}))[uid] = pct;
   }
 }
 
@@ -831,8 +1024,8 @@ function personBlock(t, uid){
     if (isMe) {
       const btn = el("button", {type:"button", class: doneNow ? "" : "okb", text: doneNow ? "Zrušit fajfku" : "✓ Hotovo"});
       btn.addEventListener("click", async () => {
-        btn.disabled = true;
-        try { await saveItem(t.id, {done:!doneNow, submittedAt:Date.now()}); toast(doneNow ? "Fajfka zrušena" : "Hotovo ✓"); }
+        btn.disabled = true; const rc = btn.getBoundingClientRect();
+        try { await saveItem(t.id, {done:!doneNow, submittedAt:Date.now()}); toast(doneNow ? "Fajfka zrušena" : "Hotovo ✓"); if (!doneNow) floatPts(rc, WEIGHTS[taskWeight(t)].pts); }
         catch(e){ handleWriteError(e); btn.disabled = false; }
       });
       row.append(btn);
@@ -870,13 +1063,13 @@ function personBlock(t, uid){
     btn.addEventListener("click", async () => {
       const text = ta.value.trim();
       if (!text && !pend.length) { toast("Napiš, co odevzdáváš, nebo přilož obrázek"); ta.focus(); return; }
-      btn.disabled = true; btn.textContent = pend.length ? "Nahrávám…" : btn.textContent;
+      btn.disabled = true; const rc = btn.getBoundingClientRect(); btn.textContent = pend.length ? "Nahrávám…" : btn.textContent;
       try {
         const ids = [];
         for (const f of pend) { const ref = await state.db.collection("files").add({data:f.data, name:f.name, task:t.id, uid:state.uid, createdAt:Date.now()}); ids.push(ref.id); }
         const keep = st === "redo" ? [] : ((s && s.files) || []);
         await saveItem(t.id, {text: text || "Přiložené obrázky", files: keep.concat(ids), submittedAt:Date.now()});
-        state.pendFiles[t.id] = []; toast("Odevzdáno");
+        state.pendFiles[t.id] = []; toast("Odevzdáno"); floatPts(rc, WEIGHTS[taskWeight(t)].pts);
       }
       catch(e){ handleWriteError(e); btn.disabled = false; btn.textContent = "Odevzdat"; }
     });
@@ -906,7 +1099,7 @@ function taskCard(t){
   const isMineTodo = !done && state.uid && people.includes(state.uid) && personState(t, state.uid) !== "ok";
   const isLate = !done && t.due && daysLeft(t.due) < 0;
   const mineSent = !done && state.uid && people.includes(state.uid) && personState(t, state.uid) === "ok";
-  return el("article", {class:"task" + (mineSent ? " sent" : isLate ? " late" : isMineTodo ? " mine" : "")},
+  return el("article", {"data-id": t.id, class:"task" + (mineSent ? " sent" : isLate ? " late" : isMineTodo ? " mine" : "")},
     (() => {
       const mineTodo = !done && state.uid && people.includes(state.uid) && personState(t, state.uid) !== "ok";
       const fresh = !done && Date.now() - (t.createdAt || 0) < 3 * 86400000;
@@ -966,8 +1159,11 @@ function render(){
     $("status").hidden = !!me || !state.loaded.subs;
     $("status").textContent = state.uid ? "Než začneš, napiš svoje jméno. Spojí se s tvým účtem a odevzdávat pak budeš jen za sebe." : "Nepodařilo se zjistit tvůj účet, takže můžeš úkoly jen číst.";
   }
+  renderHero();
   renderSummary();
-  const sorted = [...visibleTasks()].sort((a,b) => (a.due||"9999").localeCompare(b.due||"9999") || (a.createdAt||0)-(b.createdAt||0));
+  const mineOnly = !!(state.onlyMine && state.uid && state.myDoc);
+  $("f-mine").hidden = !(state.uid && state.myDoc); $("f-mine").setAttribute("aria-pressed", String(mineOnly));
+  const sorted = [...visibleTasks()].filter(t => !mineOnly || assigneesOf(t).includes(state.uid)).sort((a,b) => (a.due||"9999").localeCompare(b.due||"9999") || (a.createdAt||0)-(b.createdAt||0));
   const active = sorted.filter(t => !taskDone(t)), done = sorted.filter(taskDone).reverse();
   const act = $("active"); act.replaceChildren();
   if (ready && !active.length) {
@@ -982,6 +1178,8 @@ function render(){
   const dn = $("done"); dn.hidden = !showDone; dn.replaceChildren();
   if (showDone && !done.length) dn.append(el("div", {class:"empty"}, el("b", {text:"Zatím žádné splněné úkoly"}), "Jakmile úkol splní všichni, komu byl zadaný, přesune se sem."));
   done.forEach(t => dn.append(taskCard(t)));
+  animateCards();
+  checkCelebrate();
   renderTree();
   renderTeam();
   renderAdmin();
@@ -989,6 +1187,135 @@ function render(){
   autoJourney();
   runOndraPlan();
 }
+
+
+// ===== Studio 2: přehled týdne, mise, animace a oslavy =====
+const REDUCE = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+try { state.onlyMine = localStorage.getItem("cia-only-mine") === "1"; } catch(e){}
+function hueOf(uid){ let h = 0; for (const c of String(uid)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return [228, 152, 18, 276, 196, 338, 40][h % 7]; }
+function av(uid){ const n = (nameOf(uid) || "?").trim(); return el("span", {class:"av", "aria-hidden":"true", style:"--h:" + hueOf(uid), text: n.charAt(0).toUpperCase()}); }
+// prvek se vykreslí se starou hodnotou a plynule doroste na novou
+function growTo(node, prop, val){ if (REDUCE) { node.style[prop] = val; return node; } requestAnimationFrame(() => requestAnimationFrame(() => { node.style[prop] = val; })); return node; }
+function plural(n, a, b, c){ return n === 1 ? a : n >= 2 && n <= 4 ? b : c; }
+function renderHero(){
+  const box = $("hero"), me = state.uid, name = state.myDoc && state.myDoc.name;
+  if (!name || !state.loaded.tasks || isHost(me)) { box.hidden = true; return; }
+  box.hidden = false;
+  const now = new Date(), h = now.getHours();
+  const hi = (h < 10 ? "Dobré ráno" : h < 18 ? "Ahoj" : "Dobrý večer") + ", " + name;
+  const day = now.toLocaleDateString("cs-CZ", {weekday:"long", day:"numeric", month:"long"});
+  const mine = visibleTasks().filter(t => assigneesOf(t).includes(me));
+  const open = mine.filter(t => personState(t, me) !== "ok");
+  const late = open.filter(t => t.due && daysLeft(t.due) < 0).length;
+  const next = open.filter(t => t.due).sort((a, b) => a.due.localeCompare(b.due))[0];
+  const sun = new Date(); sun.setDate(sun.getDate() + (7 - sun.getDay()) % 7); const sunIso = isoOf(sun.getTime()), mon = weekKey(Date.now());
+  const week = mine.filter(t => personState(t, me) !== "ok" ? (t.due && t.due <= sunIso) : (((state.subs[key(t.id, me)] || {}).submittedAt || 0) >= mon));
+  const wDone = week.filter(t => personState(t, me) === "ok").length, wAll = week.length;
+  const line = !open.length ? "Všechno máš hotové. Dobrá práce." :
+    (open.length === 1 ? "Na tebe čeká 1 úkol" : open.length <= 4 ? "Na tebe čekají " + open.length + " úkoly" : "Na tebe čeká " + open.length + " úkolů") + (late ? ", " + late + " po termínu." : ".");
+  // kruh týdne
+  const C = 2 * Math.PI * 34, frac = wAll ? wDone / wAll : 0, prev = state._ring == null ? 0 : state._ring; state._ring = frac;
+  const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 80 80"); svg.setAttribute("aria-hidden", "true");
+  const c1 = document.createElementNS(NS, "circle"), c2 = document.createElementNS(NS, "circle");
+  for (const c of [c1, c2]) { c.setAttribute("cx", 40); c.setAttribute("cy", 40); c.setAttribute("r", 34); }
+  c1.setAttribute("class", "ring-bg"); c2.setAttribute("class", "ring-fg" + (wAll && wDone === wAll ? " full" : ""));
+  c2.style.strokeDasharray = C; c2.style.strokeDashoffset = C * (1 - prev); growTo(c2, "strokeDashoffset", String(C * (1 - frac)));
+  svg.append(c1, c2);
+  const ring = el("div", {class:"ring", role:"img", "aria-label":"Tento týden máš splněno " + wDone + " z " + wAll},
+    svg, el("div", {class:"ring-t"}, el("b", {text: wAll ? wDone + "/" + wAll : "–"}), el("small", {text:"tento týden"})));
+  // mise a nejbližší cíl
+  const goals = state.nodes || [], gDone = goals.filter(n => state.tree[n.id]).length;
+  const openG = goals.filter(n => !state.tree[n.id]);
+  const goal = openG.filter(n => n.due).sort((a, b) => a.due.localeCompare(b.due))[0] || openG[0];
+  const st = teamStreak();
+  const gd = goal && goal.due ? daysLeft(goal.due) : null;
+  const goalBox = el("a", {class:"hero-goal", href:"#cesta"},
+    el("small", {class:"hero-why", text:"Proč to děláme: každý splněný úkol nás posouvá k vlastním penězům a vlastní firmě."}),
+    goal ? el("div", {class:"goal-row"}, el("span", {class:"goal-t"}, el("span", {class:"goal-ico", "aria-hidden":"true"}), goal.title),
+      gd != null ? el("span", {class:"goal-d" + (gd < 0 ? " late" : "")}, el("b", {text: String(Math.abs(gd))}), " " + (gd < 0 ? plural(-gd, "den po termínu", "dny po termínu", "dní po termínu") : plural(gd, "den", "dny", "dní"))) : null)
+      : el("div", {class:"goal-row"}, el("span", {class:"goal-t", text: goals.length ? "Všechny cíle splněné" : "Zatím žádný cíl na Cestě"})),
+    goals.length ? el("div", {class:"goal-bar"}, growTo(el("i", {style:"width:" + (state._gpct || 0) + "%"}), "width", Math.round(gDone / goals.length * 100) + "%")) : null,
+    el("div", {class:"goal-meta"}, el("span", {text: "Splněné cíle " + gDone + "/" + goals.length}),
+      el("span", {class:"streak" + (st.n ? " on" : ""), text: st.n ? "Série " + st.n + " " + plural(st.n, "týden", "týdny", "týdnů") : "Série zatím nezačala"})));
+  state._gpct = goals.length ? Math.round(gDone / goals.length * 100) : 0;
+  box.replaceChildren(
+    el("div", {class:"hero-main"},
+      el("p", {class:"hero-hi", text: hi + " · " + day}),
+      el("h2", {class:"hero-line", text: line}),
+      next ? el("p", {class:"hero-next"}, "Nejbližší: ", el("b", {text: next.title}), " · " + dueLabel(next.due).text) : null),
+    ring, goalBox);
+}
+function animateCards(){
+  const seen = state._seen || (state._seen = new Set()); let i = 0;
+  document.querySelectorAll("#active .task[data-id], #done .task[data-id]").forEach(a => {
+    if (seen.has(a.dataset.id)) return; seen.add(a.dataset.id);
+    if (!REDUCE && !a.closest("[hidden]")) { a.classList.add("in"); a.style.setProperty("--d", Math.min(i++, 8) * 50 + "ms"); }
+  });
+}
+function checkCelebrate(){
+  if (!state.uid || !state.loaded.tasks || !state.loaded.subs || !state.loaded.reviews) return;
+  const ok = new Set(), team = new Set();
+  for (const t of state.tasks) { if (assigneesOf(t).includes(state.uid) && personState(t, state.uid) === "ok") ok.add(t.id); if (taskDone(t)) team.add(t.id); }
+  if (state._ok) {
+    const nTeam = [...team].some(id => !state._team.has(id)), nMine = [...ok].some(id => !state._ok.has(id));
+    if (nTeam) { confetti(170); toast("Úkol je kompletně splněný. Tým jde dál!"); } else if (nMine) confetti(70);
+  }
+  state._ok = ok; state._team = team;
+}
+function confetti(n){
+  if (REDUCE) return;
+  const dpr = window.devicePixelRatio || 1, c = el("canvas", {class:"confetti", "aria-hidden":"true"}); document.body.append(c);
+  const W = c.width = innerWidth * dpr, H = c.height = innerHeight * dpr, ctx = c.getContext("2d");
+  const cols = ["#2f5bff", "#1f9d55", "#ffb020", "#ff4d6d", "#111111", "#7c5cff"];
+  const ps = Array.from({length:n}, () => ({x: W / 2 + (Math.random() - .5) * W * .25, y: H * .4, vx: (Math.random() - .5) * 26 * dpr, vy: (-Math.random() * 22 - 8) * dpr, r: Math.random() * 6, vr: (Math.random() - .5) * .35, s: (6 + Math.random() * 7) * dpr, c: cols[Math.random() * cols.length | 0]}));
+  const t0 = performance.now();
+  (function f(now){
+    const k = (now - t0) / 1000; ctx.clearRect(0, 0, W, H);
+    for (const p of ps) { p.vy += .9 * dpr; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.globalAlpha = Math.max(0, 1 - k / 2.4); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); }
+    if (k < 2.4) requestAnimationFrame(f); else c.remove();
+  })(t0);
+}
+
+
+// ===== Studio 3: živé animace (posuvná linka záložek, vstupy obrazovek, počítání čísel, +body) =====
+function moveInk(){
+  const ink = $("tab-ink"), cur = document.querySelector('.tabs a[aria-current="page"]');
+  if (!ink || !cur || !cur.offsetWidth) return;
+  ink.style.width = cur.offsetWidth + "px"; ink.style.transform = "translateX(" + cur.offsetLeft + "px)";
+  if (!state._inkOn) requestAnimationFrame(() => { state._inkOn = true; ink.classList.add("on"); });
+}
+addEventListener("resize", moveInk);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInk);
+function enterView(v){
+  if (!v || REDUCE) return;
+  v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter");
+  clearTimeout(v._et); v._et = setTimeout(() => v.classList.remove("enter"), 1400);
+}
+// číslo naskočí od minulé hodnoty k nové
+function countUp(node, to, k, suffix){
+  suffix = suffix || ""; const mem = state._cnt || (state._cnt = {});
+  const from = mem[k] == null ? 0 : mem[k]; mem[k] = to;
+  if (REDUCE || from === to) { node.textContent = to + suffix; return node; }
+  const t0 = performance.now(), dur = Math.min(1200, 500 + Math.abs(to - from) * 8);
+  node.textContent = from + suffix;
+  (function f(now){ const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    node.textContent = Math.round(from + (to - from) * e) + suffix; if (p < 1) requestAnimationFrame(f); })(t0);
+  return node;
+}
+// vyletí „+25 b“ z tlačítka
+function floatPts(r, pts){
+  if (REDUCE || !r || !r.width) return;
+  const f = el("div", {class:"float-pts", "aria-hidden":"true", text:"+" + pts + " b"});
+  f.style.left = (r.left + r.width / 2) + "px"; f.style.top = (r.top) + "px";
+  document.body.append(f); setTimeout(() => f.remove(), 1400);
+}
+// světlo, které jde za myší v tmavém panelu
+document.addEventListener("pointermove", e => {
+  const h = e.target.closest && e.target.closest(".hero,#rankBox"); if (!h) return;
+  const r = h.getBoundingClientRect(); h.style.setProperty("--mx", (e.clientX - r.left) + "px"); h.style.setProperty("--my", (e.clientY - r.top) + "px");
+}, {passive:true});
 
 function handleWriteError(e){
   if (e && (e.code === "invalid_argument" || e.code === "permission-denied")) { state.readOnly = true; toast("Na tohle nemáš oprávnění."); render(); }
@@ -1015,7 +1342,7 @@ function setupNewForm(){
     if (onlyMe) assignees = [state.uid];
     else if (!all && !picked.length) { toast("Vyber, pro koho úkol je"); return; }
     $("nt-submit").disabled = true;
-    try { await state.db.collection("tasks").add({title, detail, due, assignees, needsSubmission, visibleTo, private: onlyMe, createdBy: state.uid, weight: $("nt-weight").value, toJourney: !onlyMe && $("nt-journey").checked, createdAt:Date.now()}); $("nt-journey").checked=true; $("nt-v-me").checked=false; $("nt-v-all").checked=true; $("nt-title").value=""; $("nt-needs").checked=false; $("nt-detail").value=""; toast("Úkol zadán"); }
+    try { await state.db.collection("tasks").add({title, detail, due, assignees, needsSubmission, visibleTo, private: onlyMe, createdBy: state.uid, weight: $("nt-weight").value, toJourney: !onlyMe && $("nt-journey").checked, createdAt:Date.now()}); $("nt-journey").checked=true; $("nt-v-me").checked=false; $("nt-v-all").checked=true; $("nt-title").value=""; $("nt-needs").checked=false; $("nt-detail").value=""; toast("Úkol zadán"); $("newTask").open = false; }
     catch(e){ handleWriteError(e); }
     $("nt-submit").disabled = false;
   });
@@ -1025,7 +1352,7 @@ function setupNewForm(){
 // ---- Cesta (skill tree) ----
 const ROOT_ID = "root";
 state.tree = {}; state.nodes = []; state.treeLoaded = false; state.selNode = null; state.confirmNode = false;
-function nodeById(id){ return id === ROOT_ID ? {id:ROOT_ID, title:"Autaci", desc:"Tady jste vy. Z tohohle bodu vedou všechny vaše cesty.", parent:null} : state.nodes.find(n => n.id === id); }
+function nodeById(id){ return id === ROOT_ID ? {id:ROOT_ID, title:"Libertas", desc:"Tady jste vy. Z tohohle bodu vedou všechny vaše cesty.", parent:null} : state.nodes.find(n => n.id === id); }
 function childrenOf(id){ return state.nodes.filter(n => n.parent === id); }
 function nodeState(n){ if (n.id === ROOT_ID || state.tree[n.id]) return "done"; return (n.parent === ROOT_ID || state.tree[n.parent]) ? "ready" : "locked"; }
 
@@ -1136,7 +1463,7 @@ function renderLevel(){
   box.classList.toggle("diamond", r.tier === 5);
   const st = teamStreak();
   $("rank-streak").textContent = st.n ? "Série: " + st.n + (st.n === 1 ? " týden" : st.n < 5 ? " týdny" : " týdnů") + " po sobě" + (st.thisWeek ? "" : " · tento týden ještě nic, udržte ji!") : "Série: zatím žádná. Splňte úkol a začněte ji.";
-  $("rank-pts").textContent = sc.total + " bodů";
+  countUp($("rank-pts"), sc.total, "rank-pts", " bodů");
   $("rank-next").textContent = (r.n === 30 ? "do další ligy" : "do levelu " + (r.n + 1)) + " zbývá " + (r.to - sc.total) + " b";
   $("rank-bar").style.width = Math.round((sc.total - r.from) / (r.to - r.from) * 100) + "%";
   const ul = $("rank-log"); ul.replaceChildren();
@@ -1182,7 +1509,7 @@ function renderTree(){
   const pts = Object.values(pos);
   const minX = Math.min(...pts.map(p => p.x)) - 260, maxX = Math.max(...pts.map(p => p.x)) + 260;
   const minY = Math.min(...pts.map(p => p.y)) - 150, maxY = Math.max(...pts.map(p => p.y)) + 150;
-  const svg = s("svg", {width:"100%", height:"100%", role:"img", "aria-label":"Mapa cesty týmu Autaci"}); const cam = s("g", {id:"cam"}); state.bbox = {x:minX, y:minY, w:maxX-minX, h:maxY-minY};
+  const svg = s("svg", {width:"100%", height:"100%", role:"img", "aria-label":"Mapa cesty týmu Libertas"}); const cam = s("g", {id:"cam"}); state.bbox = {x:minX, y:minY, w:maxX-minX, h:maxY-minY};
   svg.append(s("defs", null,
     s("filter", {id:"glow", filterUnits:"userSpaceOnUse", x:"-2000", y:"-2000", width:"4000", height:"4000"}, s("feGaussianBlur", {stdDeviation:"7", result:"b"}), s("feMerge", null, s("feMergeNode", {in:"b"}), s("feMergeNode", {in:"SourceGraphic"}))),
     s("radialGradient", {id:"core"}, s("stop", {offset:"0%", "stop-color":"#c99bd8"}), s("stop", {offset:"70%", "stop-color":"#a970b9"}), s("stop", {offset:"100%", "stop-color":"#6d3f7c"})),
@@ -1224,13 +1551,13 @@ function renderTree(){
     const p = pos[n.id]; if (!p) continue;
     const st = nodeState(n), isRoot = n.id === ROOT_ID;
     const g = s("g", {class:"mnode "+st+(state.selNode===n.id?" sel":"")+(fresh.includes(n.id)?" fresh":""), transform:`translate(${p.x} ${p.y})`, tabindex:"0", role:"button",
-      "aria-label": isRoot ? "Autaci, střed mapy" : n.title + ", " + (st === "done" ? "splněno" : st === "ready" ? "můžete odemknout" : "zamčeno")});
+      "aria-label": isRoot ? "Libertas, střed mapy" : n.title + ", " + (st === "done" ? "splněno" : st === "ready" ? "můžete odemknout" : "zamčeno")});
     if (isRoot) {
       const R = 62;
       g.append(s("circle", {r: R + 14, fill:"none", stroke:"#a970b9", "stroke-opacity":"0.5", "stroke-width":"2", class:"spin", "stroke-dasharray":"6 10"}));
       g.append(s("circle", {r: R, fill:"url(#core)", filter:"url(#glow)", class:"core-orb"}));
       const showR = state.owner || state.showRank;
-      g.append(s("text", {y: showR ? "-6" : "8", class:"core-t"}, "AUTACI"));
+      g.append(s("text", {y: showR ? "-6" : "8", class:"core-t"}, "LIBERTAS"));
       if (showR) { const cr = currentRank(); g.append(s("text", {y:"20", class:"core-l"}, cr.tierInfo.name.toUpperCase() + " · LVL " + cr.n)); }
     } else {
       const R = 30;
@@ -1402,7 +1729,7 @@ function renderTeam(){
   if (!people.length) { box.append(el("div", {class:"empty"}, el("b", {text:"Zatím se nikdo nepřipojil"}), "Až si členové na stránce napíšou jméno, objeví se tady jejich portfolio.")); return; }
   for (const uid of people) {
     const m = state.members[uid], st = memberStats(uid), raw = state.membersRaw[uid] || {};
-    const card = el("article", {class:"member"});
+    const card = el("article", {class:"member", style:"--h:" + hueOf(uid)});
     const worksCount = Array.isArray(raw.works) ? raw.works.length : 0;
     card.append(el("div", {class:"m-head"},
       el("div", {class:"m-name"}, el("h3", null, nameNode(uid))),
@@ -1416,7 +1743,7 @@ function renderTeam(){
       box.append(card); continue;
     }
     card.append(el("div", {class:"m-stats"},
-      el("div", null, el("b", {text: st.done}), el("small", {text:"splněných úkolů"})),
+      el("div", null, el("b", null, countUp(el("span"), st.done, "mdone-" + uid)), el("small", {text:"splněných úkolů"})),
       el("div", null, el("b", {text: worksCount}), el("small", {text:"prací v portfoliu"}))));
 
     const works = Array.isArray(raw.works) ? raw.works : [];
@@ -2031,7 +2358,7 @@ function godRays(ctx, x, y, R, rgb){
   ctx.restore();
 }
 
-// ---- Výprava: Awesome Mix · Cesta Autaci (svislá cesta vesmírem) ----
+// ---- Výprava: Awesome Mix · Cesta Libertas (svislá cesta vesmírem) ----
 const LEVEL_STOPS = [1, 6, 11, 16, 21, 26, 30];
 const VOLS = [
   {name:"Vol. 1", planets:[
@@ -2220,7 +2547,7 @@ function drawVoyageWorld(ctx, W, H, cam){
   engineSparks(ctx, sp0.x, sp0.y, isFinite(ang) ? ang : 0, Math.max(0.6, cam.k * 1.3), rgb, X, Y, cam);
   drawShip(ctx, X(sp0.x), Y(sp0.y) + Math.sin(starT * 2.2) * 3, Math.max(0.6, cam.k * 1.3), isFinite(ang) ? ang : 0, rgb);
   ctx.font = `700 ${Math.max(11, 15 * cam.k)}px Righteous, "Segoe UI", sans-serif`; ctx.fillStyle = "#ffffff";
-  ctx.fillText("AUTACI", X(sp0.x) + 44 * Math.max(0.6, cam.k), Y(sp0.y) + 4);
+  ctx.fillText("LIBERTAS", X(sp0.x) + 44 * Math.max(0.6, cam.k), Y(sp0.y) + 4);
   state.shipScreen = {x: X(sp0.x), y: Y(sp0.y)};
   // arrivals / tier changes
   if (state.treeLoaded && state.loaded.tasks && state.loaded.subs) {
@@ -2392,7 +2719,7 @@ function renderRoad(){
   }
   if (!items.length) tl.append(el("li", {class:"r-item empty"}, el("span", {class:"r-dot", "aria-hidden":"true"}), el("div", {class:"r-body"}, el("span", {class:"r-text", text:"Tady se objeví všechno, co tým splní: hotové úkoly, splněné cíle a důležité události."}))));
   const start = Math.min((window.__appConfig && window.__appConfig.createdAt) || Date.now(), ...items.map(i => { const [y, m, d] = i.date.split("-").map(Number); return new Date(y, m - 1, d).getTime(); }));
-  tl.append(el("li", {class:"r-start"}, el("span", {class:"r-dot", "aria-hidden":"true"}), el("div", {class:"r-body"}, el("b", {text:"Start týmu Autaci"}), el("span", {class:"r-sub", text: new Date(start).toLocaleDateString("cs-CZ")}))));
+  tl.append(el("li", {class:"r-start"}, el("span", {class:"r-dot", "aria-hidden":"true"}), el("div", {class:"r-body"}, el("b", {text:"Start týmu Libertas"}), el("span", {class:"r-sub", text: new Date(start).toLocaleDateString("cs-CZ")}))));
   kids.push(el("h3", {class:"road-h", text:"Co máme za sebou"}), tl);
   box.replaceChildren(...kids);
 }
@@ -2460,7 +2787,7 @@ const ONDRA_PLAN = [
   [23, "Projekt 3: předání", "Dodej funkční verzi a nech ji běžet. Odevzdej popis řešení.", "boss", true],
   [24, "Projekt 2: výsledek a studie", "Změř výsledek projektu 2, získej referenci a napiš případovou studii 2.", "narocny", true],
   [25, "Projekt 3: výsledek a studie", "Změř výsledek projektu 3, získej referenci a napiš případovou studii 3.", "narocny", true],
-  [26, "Kontrola: 3 případové studie na webu", "KONTROLNÍ BOD: 3 případové studie s čísly a 3 reference na webu Autaci nebo LinkedInu. Pak začínají placené zakázky.", "boss", true],
+  [26, "Kontrola: 3 případové studie na webu", "KONTROLNÍ BOD: 3 případové studie s čísly a 3 reference na webu Libertas nebo LinkedInu. Pak začínají placené zakázky.", "boss", true],
 ];
 function planWeekStart(w){ const [y, m, d] = PLAN_START.split("-").map(Number); return new Date(y, m - 1, d + (w - 1) * 7); }
 function ondraUid(){
@@ -2537,6 +2864,8 @@ function showView(){
   if ((v === "sprava" || v === "schranka") && !state.owner) v = "ukoly";
   for (const k of ["ukoly","cesta","tym","schranka","sprava"]) { $("view-"+k).hidden = v !== k; $("tab-"+k).setAttribute("aria-current", v === k ? "page" : "false"); }
   if (v === "cesta") renderTree();
+  if (state._view !== v) { state._view = v; enterView($("view-" + v)); }
+  moveInk();
 }
 window.addEventListener("hashchange", showView);
 showView();
@@ -2555,6 +2884,7 @@ render();
   if (state.owner) $("join-code-wrap").hidden = true;
   $("f-active").addEventListener("click", () => { state.folder = "active"; render(); });
   $("f-done").addEventListener("click", () => { state.folder = "done"; render(); });
+  $("f-mine").addEventListener("click", () => { state.onlyMine = !state.onlyMine; try { localStorage.setItem("cia-only-mine", state.onlyMine ? "1" : ""); } catch(e){} render(); });
   showView();
   const timer = setTimeout(() => { if (!state.loaded.tasks) $("status").textContent = "Úkoly se zatím nedaří načíst. Zkontroluj připojení."; }, 10000);
   const watch = (col, fn, flag) => db.collection(col).onSnapshot(snap => {
